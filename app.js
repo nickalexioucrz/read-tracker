@@ -2,7 +2,7 @@
    (add-in custom properties), so no database is needed. */
 
 // Your shared mailbox. Leave "" to track every shared mailbox the user can open.
-const SHARED_MAILBOX = "lighthouse@computerize.gr";
+const SHARED_MAILBOX = "info@example.com";
 const DELAY_MS = 3000;   // a mail must stay selected this long to count
 const KEY = "readers";
 const MAX_CHARS = 2400;  // Outlook allows about 2500 characters per item
@@ -86,6 +86,7 @@ function status(text) {
 }
 
 function render(list) {
+  showBar(list);
   const ul = document.getElementById("readers");
   ul.textContent = "";
   for (const x of list) {
@@ -95,7 +96,8 @@ function render(list) {
     ul.appendChild(li);
   }
 }
-  showBar(list);
+
+// Shows the names in a bar in the mail header.
 function showBar(list) {
   const item = Office.context.mailbox.item;
   if (!item || !list.length) return;
