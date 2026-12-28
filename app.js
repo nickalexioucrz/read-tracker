@@ -32,7 +32,7 @@ function onItem() {
       return status("This mail is not in a shared mailbox.");
     const owner = r.value.owner.toLowerCase();
     if (SHARED_MAILBOX && owner !== SHARED_MAILBOX.toLowerCase())
-      return status("This mailbox is not tracked.");
+      return status("Not tracked. This mailbox is: " + owner);
 
     const me = Office.context.mailbox.userProfile;
     const myAddress = me.emailAddress.toLowerCase();
