@@ -95,6 +95,7 @@ function render(list) {
     ul.appendChild(li);
   }
 }
+  showBar(list);
 function showBar(list) {
   const item = Office.context.mailbox.item;
   if (!item || !list.length) return;
