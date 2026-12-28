@@ -95,3 +95,15 @@ function render(list) {
     ul.appendChild(li);
   }
 }
+function showBar(list) {
+  const item = Office.context.mailbox.item;
+  if (!item || !list.length) return;
+  let text = "Opened by: " + list.map((x) => x.n).join(", ");
+  if (text.length > 150) text = text.slice(0, 147) + "...";
+  item.notificationMessages.replaceAsync("readers", {
+    type: Office.MailboxEnums.ItemNotificationMessageType.InformationalMessage,
+    message: text,
+    icon: "i16",
+    persistent: false
+  });
+}
